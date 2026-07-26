@@ -19,5 +19,5 @@ jobs:
         env:
           TOKEN: ${{ secrets.MANI_DEPLOYMENT }}
         run: |
-          git remote add public https://x-access-token:${TOKEN}@github.com/crippadan/2026_M.A.N.I.git
+          git remote add public https://x-access-token:${TOKEN}@github.com/crippadan/2026_MANI.git
           git push public main:main --force
