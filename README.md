@@ -11,7 +11,7 @@ un'interfaccia desktop, senza toccare codice o Excel a mano.
 
 ## Istruzioni per l'utente
 
-`docs/GUIDA_UTENTE.md`
+[docs/GUIDA_UTENTE.md](docs/GUIDA_UTENTE.md)
 
 ## Avvio rapido
 
