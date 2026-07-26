@@ -14,10 +14,16 @@ jobs:
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
+          persist-credentials: false   # <<< important
 
       - name: Push to public repo
         env:
-          TOKEN: ${{ secrets.MANI_DEPLOYMENT }}
+          DEPLOY_TOKEN: ${{ secrets.MANI_DEPLOYMENT }}
         run: |
-          git remote add public https://x-access-token:${TOKEN}@github.com/crippadan/2026_MANI.git
-          git push public main:main --force
+          if [ -z "${DEPLOY_TOKEN}" ]; then
+            echo "ERROR: DEPLOY_TOKEN is empty" >&2
+            exit 1
+          fi
+          git remote add public https://github.com/crippadan/2026_MANI.git
+          # Use an Authorization header so special characters don't break the URL parsing
+          git -c http.extraHeader="Authorization: Bearer ${DEPLOY_TOKEN}" push public main:main --force
