@@ -14,7 +14,8 @@ jobs:
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
-          persist-credentials: false   # <<< important
+          persist-credentials: false
+          submodules: false    # avoid submodule auth attempts
 
       - name: Push to public repo
         env:
@@ -25,8 +26,8 @@ jobs:
             exit 1
           fi
 
-          # Make git send the Authorization header so push is authenticated non-interactively
-          git config --global http.extraHeader "Authorization: Bearer ${DEPLOY_TOKEN}"
+          # Add remote with token embedded so push is non-interactive and will not prompt
+          git remote add public "https://x-access-token:${DEPLOY_TOKEN}@github.com/crippadan/2026_MANI.git"
 
-          git remote add public https://github.com/crippadan/2026_MANI.git
+          # Push
           git push public main:main --force
