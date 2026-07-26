@@ -26,8 +26,23 @@ jobs:
             exit 1
           fi
 
-          # Add remote with token embedded so push is non-interactive and will not prompt
+          # Non-interactive auth for git push
           git remote add public "https://x-access-token:${DEPLOY_TOKEN}@github.com/crippadan/2026_MANI.git"
 
-          # Push
-          git push public main:main --force
+          # Create a temporary branch so we don't rewrite local main
+          git checkout -b sync-temp
+
+          # Ensure commits work in CI
+          git config user.email "actions@github.com"
+          git config user.name "GitHub Actions"
+
+          # Remove the sync workflow so the push won't attempt to create/update workflow files on the target
+          if [ -f .github/workflows/sync-public.yml ]; then
+            git rm -f .github/workflows/sync-public.yml
+            git commit -m "ci: remove sync workflow before pushing to public"
+          else
+            echo "No .github/workflows/sync-public.yml file to remove; proceeding"
+          fi
+
+          # Push the temp branch to public main (force to ensure sync)
+          git push public sync-temp:main --force
